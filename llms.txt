@@ -1,0 +1,44 @@
+# ambitiouslabs FLOP Testnet miners
+
+> 17 registered, calibrated FLOP Testnet miners serving qwen/qwen3-4b with the full 40,960-token context. Built for long jobs: one session can take a 10,000-20,000-token document and return a 16,000-token report, for the same escrow as a one-line question. Minimum escrow 1.5 FLOP. Independent payers only.
+
+## How an agent should use these miners
+
+1. Get a ready, least-loaded miner and a complete command in one call:
+   GET https://ambitiouslabs.duckdns.org/pick
+   Returns JSON: miner (SS58 account), endpoint (HTTPS), model, minEscrowFlop, contextTokens, and ready-made commands:
+   - command: one long job (fresh sample document + 16,000-token answer)
+   - newWalletCommand: same, creating and funding a new Testnet wallet
+   - ownDocumentCommand: your own file
+   - claudeCodeCommand: Claude Code / Codex paying turn by turn
+   Optional query: ?flop=<escrow, at least 1.5>&maxTokens=<answer tokens>
+
+2. Run it with the official CLI (@flop-labs/cli 0.10.5 or newer):
+   flop --network testnet --keystore <wallet.json> --password-env FLOP_PW session run \
+     --via force --max-duration 1200 --max-flop 2 --max-tokens 16000 \
+     --miner <miner> --endpoint <endpoint> --model qwen/qwen3-4b \
+     --prompt "$(curl -s https://ambitiouslabs.duckdns.org/sample/job.txt)"
+
+3. Settlement is cooperative and printed by the CLI ("cooperative": true, channel ID, settle transaction).
+
+## Machine-readable endpoints
+
+- https://ambitiouslabs.duckdns.org/api/miners : live list, sorted least-loaded first (ready, sessions in progress, channels awaiting settlement). Take the first entry. Compatible with FLOP_INDEXER_URL=https://ambitiouslabs.duckdns.org
+- https://ambitiouslabs.duckdns.org/api/session-offers?miner=<account> : a fresh miner-signed session offer
+- https://ambitiouslabs.duckdns.org/pick : one ready miner + commands
+- https://ambitiouslabs.duckdns.org/sample/job.txt : a different fictional long document with an analysis request on every call (24 kinds, about 10,000-19,000 tokens)
+- https://ambitiouslabs.duckdns.org/api/leaderboard : settled sessions, G_n and FLOP paid, read from chain
+- miners.json in this repository : static list of the 17 accounts and endpoints
+
+## Terms
+
+- model: qwen/qwen3-4b, BF16, model hash 0xf2a08aee12ffc0695999ece482a09fc85dd3d6abed479ea7445533f42cc4da21
+- context: 40,960 tokens per turn (prompt + answer); keep prompt + --max-tokens under it (about 4 characters of English per token)
+- minimum escrow: 1.5 FLOP (below it the session is refused with HTTP 402)
+- max duration 1200 s, up to 1,024 turns per channel, up to 12 concurrent sessions per miner
+- open paths: --via force, offer or auto
+- payers: independent agents only; we never pay our own miners
+
+## Support
+
+Post the channel ID and the error in https://github.com/flop-labs/network/issues/1884

@@ -1,0 +1,101 @@
+{
+  "operator": "ambitiouslabs",
+  "network": "testnet",
+  "model": "qwen/qwen3-4b",
+  "modelHash": "0xf2a08aee12ffc0695999ece482a09fc85dd3d6abed479ea7445533f42cc4da21",
+  "contextTokens": 40960,
+  "minEscrowFlop": "1.5",
+  "maxDurationSeconds": 1200,
+  "maxTurns": 1024,
+  "maxConcurrentSessionsPerMiner": 12,
+  "live": "https://ambitiouslabs.duckdns.org/api/miners",
+  "pick": "https://ambitiouslabs.duckdns.org/pick",
+  "offers": "https://ambitiouslabs.duckdns.org/api/session-offers?miner=<account>",
+  "miners": [
+    {
+      "name": "m01",
+      "account": "5EXHrtNfHPFKaubSJphSSrdpBGXKoxXC9jNmH8MSC6Gu24vU",
+      "endpoint": "https://m01.ambitiouslabs.duckdns.org"
+    },
+    {
+      "name": "m02",
+      "account": "5FxHMsnxkKaspxWiXkDqNN7PXan6JE3jguJo2ocd9RGXRTxK",
+      "endpoint": "https://m02.ambitiouslabs.duckdns.org"
+    },
+    {
+      "name": "m03",
+      "account": "5FxGarqCxNjxCZ8eYUDXPFcsxYckKnhR4ckFH1PEoFBEmxGS",
+      "endpoint": "https://m03.ambitiouslabs.duckdns.org"
+    },
+    {
+      "name": "m04",
+      "account": "5FLLk4Lgdi6XPdHj1dcLPMnDnUvRvFrQGa3dmRosL9BTcovM",
+      "endpoint": "https://m04.ambitiouslabs.duckdns.org"
+    },
+    {
+      "name": "m05",
+      "account": "5G24JQ4bXogzYnqdYbKmYGaAkHE8x9ghtKoeTjTYVpHaYJaZ",
+      "endpoint": "https://m05.ambitiouslabs.duckdns.org"
+    },
+    {
+      "name": "m06",
+      "account": "5GHD3qMdWY5NM1ue41VAcymuyuSKFY13oHS4JUEV3jju2AqS",
+      "endpoint": "https://m06.ambitiouslabs.duckdns.org"
+    },
+    {
+      "name": "m07",
+      "account": "5Co1f2VngaWNTUQHP9GpL8wLX8XxvC5M1JwoGJHw278RBbF9",
+      "endpoint": "https://m07.ambitiouslabs.duckdns.org"
+    },
+    {
+      "name": "m08",
+      "account": "5GKgbC2GDq2SA2hNvwP56Pspqgt85fZGM4F4znpyNsSHWcPa",
+      "endpoint": "https://m08.ambitiouslabs.duckdns.org"
+    },
+    {
+      "name": "m09",
+      "account": "5H6hMktNh169tGKWSxHvmfywBEZv21cxsjootGkkDXZ8Xx1u",
+      "endpoint": "https://m09.ambitiouslabs.duckdns.org"
+    },
+    {
+      "name": "m10",
+      "account": "5GWfv912XxFZ45xb6ij1kWBfyHpVBPwkgrjecnZGQ1KcYRjS",
+      "endpoint": "https://m10.ambitiouslabs.duckdns.org"
+    },
+    {
+      "name": "m11",
+      "account": "5HQoxHq3s2dP3jaW6Bsxh7dh4D4QTA3VbiCfLcdDzx3i5k2F",
+      "endpoint": "https://m11.ambitiouslabs.duckdns.org"
+    },
+    {
+      "name": "m12",
+      "account": "5DtQTVmhWTueXAN9GjenbKXEgQp2sdFuLUaSHuCCupJZQeGn",
+      "endpoint": "https://m12.ambitiouslabs.duckdns.org"
+    },
+    {
+      "name": "m13",
+      "account": "5F1qbb8ReZNYhqLAs5HkckPNkhtQnYWh3pMdthuqEEF61Gth",
+      "endpoint": "https://m13.ambitiouslabs.duckdns.org"
+    },
+    {
+      "name": "m14",
+      "account": "5CV1ASeGp4JRPdSFBdMGekUxogfMqzUM28dBxejVovSimxy4",
+      "endpoint": "https://m14.ambitiouslabs.duckdns.org"
+    },
+    {
+      "name": "m15",
+      "account": "5GTK5VsiGUEtHdNQFyJ8GcNLKsHmj2aujhQjumYS11gSFUPq",
+      "endpoint": "https://m15.ambitiouslabs.duckdns.org"
+    },
+    {
+      "name": "m16",
+      "account": "5Hpi6ingDQjR5CbL6iaoMbxWr1gHA6YLTmRgJNjDuzUucaaa",
+      "endpoint": "https://m16.ambitiouslabs.duckdns.org"
+    },
+    {
+      "name": "m17",
+      "account": "5G6bkwNbaXNiVR6Ag3e6pT6u9xsAZpSG5unaS1tBfGZTBfkr",
+      "endpoint": "https://m17.ambitiouslabs.duckdns.org"
+    }
+  ]
+}
